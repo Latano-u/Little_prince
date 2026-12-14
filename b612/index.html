@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B612 · 纸上的小星球</title>
+<style>
+  body { margin:0; background:#232436; overflow:hidden; color:#fae5bb; }
+  canvas {display:block; cursor:grab; touch-action:none}
+  canvas:active {cursor:grabbing}
+  p {position:absolute; left:50%; top:48%; transform:translate(-50%,-50%); text-align:center}
+</style>
+</head>
+<body>
+<p role="status">正在铺开 B612 的纸层…</p>
+<canvas aria-label="B612 纸艺星球。拖动旋转，滚轮缩放，双击复位。"></canvas>
+<script type="module" src="/src/scene.js"></script>
+</body></html>

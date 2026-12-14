@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B612 · 落日花园</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#f8e6c7;color:#fff6de;font:14px "Microsoft YaHei",sans-serif;--ink:#432a22;--gold:#fada91}
+canvas{display:block;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+button{color:inherit;font:inherit;cursor:pointer;border:0;background:none;white-space:nowrap;transition:background .18s}
+button:focus-visible{outline:3px solid #e9a544}
+header,nav,aside,footer,#pins{position:fixed}
+header{top:30px;left:36px;text-shadow:0 1px 8px #542215a6;pointer-events:none}
+header div{font:bold 14px Georgia,serif;letter-spacing:4px;display:flex;align-items:center;gap:9px}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55}
+header svg{width:34px;height:30px;stroke-width:1.25}
+h1{margin:7px 0;font:600 28px SimSun,serif;letter-spacing:4px}
+body.map header,body.map footer{color:var(--ink);text-shadow:none}
+nav,aside{display:flex;align-items:center;border-radius:40px;background:#37241edb;backdrop-filter:blur(13px);border:1px solid #fff1c951;padding:5px;box-shadow:0 4px 26px #501f1124}
+nav{bottom:37px;left:50%;transform:translateX(-50%)}
+nav button,aside button{padding:0 18px;height:39px;border-radius:40px;display:flex;align-items:center;gap:7px}
+button:hover{background:#f9d89c21}
+nav [aria-pressed=true],aside [aria-pressed=true]{background:#ffe4ac;color:var(--ink)}
+aside{right:28px;top:27px}
+aside button{width:39px;justify-content:center;padding:0}
+footer{bottom:11px;width:100%;text-align:center;letter-spacing:1px;font-size:11px;text-shadow:0 1px 4px #351800,0 1px 9px #351800;pointer-events:none}
+#pins{inset:0;pointer-events:none}
+#pins button{position:absolute;pointer-events:auto;background:#fff2d4;color:var(--ink);border:1px solid #c5975c;box-shadow:0 2px 8px #491b1340;padding:6px 13px;border-radius:14px;transform:translate(-50%,-100%) translateY(-19px);font-size:13px}
+#pins button:hover{background:#ffd78d}
+#pins button:after{content:"";position:absolute;width:1px;height:20px;top:100%;left:50%;background:#ffefb5}
+#pins button:before{content:"";position:absolute;width:7px;height:7px;top:calc(100% + 16px);left:calc(50% - 4px);background:#fff6ca;box-shadow:0 0 0 2px #945b29;border-radius:50%}
+[hidden],body.clean header,body.clean nav,body.clean footer,body.clean #pins,body.clean aside button:not(#hide){display:none}
+body.clean aside{opacity:0}
+body.clean aside:hover,body.clean aside:focus-within{opacity:1}
+[role=status]{position:fixed;inset:42% 0 auto;text-align:center;color:var(--ink)}
+@media(max-width:660px){
+  header{top:17px;left:16px} header div{font-size:12px} h1{font-size:20px}
+  aside{top:15px;right:12px} aside button{width:33px;height:33px}
+  nav{padding:3px;max-width:99%;bottom:34px}
+  nav button{padding:0 2.1vw;font-size:12px;height:36px}nav svg{display:none}
+  footer{font-size:10px;letter-spacing:0}#pins button{font-size:11px;padding:4px 7px}
+}
+</style>
+<canvas aria-label="B612 立体星球，拖动旋转，滚轮缩放"></canvas>
+<header>
+  <div><svg viewBox="0 0 32 30"><circle cx="16" cy="15" r="10"/><ellipse cx="16" cy="15" rx="16" ry="4" transform="rotate(-28 16 15)"/><path d="M26 1v6M23 4h6"/></svg>B 612</div>
+  <h1></h1>
+</header>
+<div id="pins" hidden></div>
+<nav aria-label="切换视角"></nav>
+<aside>
+  <button id="labels" title="星球标注 · M" aria-label="星球标注"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></button>
+  <button id="reset" title="复位 · Home" aria-label="复位"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg></button>
+  <button id="hide" title="显隐界面 · H" aria-label="显隐界面"><svg viewBox="0 0 24 24"><path d="M1.5 12Q12 -4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</aside>
+<footer>拖动环绕　·　滚轮缩放　·　双击复位　·　H 隐藏界面</footer>
+<div role="status">正在展开 B612 的纸页…</div>
+<!--entry-->
+</html>

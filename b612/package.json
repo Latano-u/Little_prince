@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "name": "b612-paper",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5612 --strictPort",
+    "build": "vite build --base=./ && node scripts/offline.mjs",
+    "capture": "node scripts/capture.mjs",
+    "atlas": "node atlas/build.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0",
+    "vite": "8.4.2"
+  }
+}

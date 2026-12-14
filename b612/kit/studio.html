@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B612 · 纸艺资产室</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font:14px system-ui,"Microsoft YaHei",sans-serif;color:#543727;background:#f4e9d9;display:grid;grid-template-columns:260px 1fr;height:100dvh}
+aside{display:flex;flex-direction:column;padding:26px 14px 12px;background:#fff9ed;min-height:0;border-right:1px solid #e4d6c3}
+h1{margin:0 12px;font:600 23px Georgia,serif;letter-spacing:1px} small{display:block;margin:8px 13px 20px;color:#89644d}
+nav{overflow:auto;scrollbar-width:thin} h3{margin:20px 12px 8px;color:#9a6752;font-size:12px}
+button,input{font:inherit;color:inherit;border:none;background:none;cursor:pointer;padding:10px 13px;border-radius:7px;text-align:left}
+button:hover,button.on{background:#f1dfc9}button.on{color:#a53e25;font-weight:bold}nav button{display:flex;justify-content:space-between;width:100%}span{font-size:11px;letter-spacing:1px;opacity:.68}
+main{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse at 47% 43%,#fff8ee,#e7d1b9)}
+canvas{position:absolute;inset:0;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+header{position:absolute;top:4%;left:5%;pointer-events:none}h2{margin:0 0 5px;font:600 27px Georgia,"SimSun",serif}
+footer{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);padding:4px;background:#fff9eddd;border-radius:10px;white-space:nowrap}
+#save{background:#91452d;color:#fffaf2}#save:hover{background:#693120}
+input{background:#f4e9da;margin:0 4px 6px;cursor:text}
+@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 28vh}aside{grid-row:2;padding:8px}aside h1,small{display:none}nav{display:grid;grid-template-columns:1fr 1fr}h3{grid-column:1/-1}footer button{padding:8px}h2{font-size:21px}}
+</style>
+<aside><h1>B612 · 纸艺资产室</h1><small>拖动旋转 · 滚轮缩放 · 双击复位</small><button id="demo">查看村庄拼接示例 ↗</button><input type="search" placeholder="查找资产" aria-label="查找资产"><nav></nav></aside>
+<main><canvas></canvas><header><h2></h2><span id="info"></span></header>
+<footer><button id="iso">斜视</button><button id="front">正面</button><button id="side">侧面</button><button id="back">背面</button><button id="top">俯视</button><button id="save">导出 GLB</button></footer></main>
+<!--entry-->
+</html>
