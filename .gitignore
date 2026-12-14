@@ -1,0 +1,29 @@
+# Local reference material and design notes
+/.agents/
+/.codex/
+/skills-lock.json
+/概念图/
+/资产图/
+/references/
+/GDD.md
+/ART_EVALUATION.md
+/ART_DIRECTION.md
+/b612/PAPER_SPEC.md
+/b612/VISUAL_REVIEW.md
+
+# Regenerate these with the scripts in b612/kit and b612/scripts.
+/b612/review/
+/b612/kit/models/
+/b612/kit/proof/
+/b612/kit/B612-assets.html
+/b612/kit/*.zip
+/b612/kit/catalog.json
+
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
