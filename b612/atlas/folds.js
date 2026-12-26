@@ -1,10 +1,10 @@
-import {spine,crest,ground} from './layout.js'
+import {spine,crest,ground,cx,cz,R} from './layout.js'
 
 // Each cross-section is shared by the cardstock, walking and sight probes.
 export const cuts=[
   {key:'pasture',a:[2.49,1.3],b:[2.49,2.62],opening:[1.3,2.62]},
-  {key:'roots',a:[-13,4.47],b:[-5.37,4.47],opening:[-9.65,-6.94]},
-  {key:'wind',a:[-1.78,-13.5],b:[-1.78,-3.3],opening:[-7.94,-5.07]}
+  {key:'roots',a:[cx-R,4.47],b:[-5.37,4.47],opening:[-11.16,-6.77]},
+  {key:'wind',a:[-1.78,cz-R],b:[-1.78,-9.65],opening:[-15.49,-11.28]}
 ]
 export function closedState(){
   return {roots:0,wind:0,shortcut:0,pasture:0,removed:[false,false,false],revision:0}

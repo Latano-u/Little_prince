@@ -3,7 +3,7 @@ import {tuning,GardenCameraPose as garden,depthOfField} from './config.js'
 import {chapter} from './chapter.js'
 import {colourMemory} from './colour.js'
 import {paperPasses} from './relief.js'
-import {footbridge} from './layout.js'
+import {footbridge,peaks,ground,cx,cz,R} from './layout.js'
 import {Character} from './character.js'
 import {makeWorld} from './world.js'
 import {sampleSurface} from './surface.js'
@@ -93,10 +93,11 @@ async function populate(scene,paper,layout,world,mask,sprouts){
   return actor
 }
 
+const mapScale=R/13.3
 const views=[
   ['玫瑰','落日花园',garden.eye,garden.target,garden.fov,'M12 20V12 M5 4Q12 5 19 4Q21 12 12 13Q3 12 5 4 M12 20Q6 21 4 16Q10 15 12 20 M12 20Q18 21 20 16Q14 15 12 20'],
-  ['总览','星球总览',[0,36,42],[0,-5.28,0],32.4,'M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0 M2 12H22 M12 3Q2 12 12 21Q22 12 12 3'],
-  ['火山','三峰高地',[4.25,6.8,4.8],[-6.48,1.12,-2.15],44,'M2 19L9 7H13L20 19Z M6 13L9 12L11 14L13 11L17 14 M11 4L13 2'],
+  ['总览','星球总览',[cx,36*mapScale,cz+42*mapScale],[cx,-5.28*mapScale,cz],32.4,'M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0 M2 12H22 M12 3Q2 12 12 21Q22 12 12 3'],
+  ['火山','三峰高地',[4.4,14,14],[-10.45,1.35,-7.65],44,'M2 19L9 7H13L20 19Z M6 13L9 12L11 14L13 11L17 14 M11 4L13 2'],
   ['牧场','灯火牧场',[-2.45,4.4,8.64],[5.89,0.76,0.51],35,'M2 11L12 3L22 11M5 9V21H19V9 M10 21V14H14V21'],
   ['池畔','睡莲水岸',[10,5.66,13],[5.01,0.08,6.13],41,'M2 12Q5 9 8 12T14 12T22 12 M2 18Q5 15 8 18T14 18T22 18 M12 8A3 3 0 1 0 12 2A3 3 0 1 0 12 8']
 ]
@@ -112,7 +113,7 @@ async function start(){
   PAPER_LIGHT.leak.value.set('#71382c')
   const {key}=paperLights(scene,{key:'#ffdaab',keyIntensity:5.6,keyDir:[0.69,0.86,-1.04],
     fill:'#ffede7',fillIntensity:0.95,fillDir:[-0.62,0.52,1],
-    sky:'#ffedef',ground:'#e3b9a1',skyIntensity:0.91,mapSize:tuning.render.shadowSize,shadowExtent:15.3,distance:40})
+    sky:'#ffedef',ground:'#e3b9a1',skyIntensity:0.91,mapSize:tuning.render.shadowSize,shadowExtent:R+5.9,distance:40})
   key.shadow.bias=-0.00019
   key.shadow.normalBias=0.011
   key.shadow.radius=4.2
@@ -150,7 +151,7 @@ async function start(){
   }
   let index=-1,detail=null,labels=false
   const pins=[
-    ['三峰高地',-8.44,4.1,-3.26,2],['落日花园',-1.65,1.78,5.2,0],['灯火牧场',6.9,1.15,1.52,3],
+    ['三峰高地',peaks[1][0],ground(...peaks[1])+2.75,peaks[1][1],2],['落日花园',-1.65,1.78,5.2,0],['灯火牧场',6.9,1.15,1.52,3],
     ['睡莲池',6.93,0.1,6.42,4],['南岸木桥',footbridge[0],0.28,footbridge[1],0],['石拱桥',0.85,1.07,2,3]
   ].map(([title,x,y,z,i])=>{
     const button=document.createElement('button')

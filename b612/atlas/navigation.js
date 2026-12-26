@@ -1,4 +1,4 @@
-import {R} from './layout.js'
+import {R,cx,cz} from './layout.js'
 import {tuning} from './config.js'
 
 // Cache visited grid cells across clicks. Test edges as well as nodes so a
@@ -6,8 +6,8 @@ import {tuning} from './config.js'
 export function navigatorFor(world){
   const {cell,sampleStep}=tuning.navigation
   const half=Math.ceil(R/cell),size=2*half+1
-  const index=(x,z)=>Math.round(x/cell)+half+(Math.round(z/cell)+half)*size
-  const point=id=>({x:(id%size-half)*cell,z:(Math.floor(id/size)-half)*cell})
+  const index=(x,z)=>Math.round((x-cx)/cell)+half+(Math.round((z-cz)/cell)+half)*size
+  const point=id=>({x:cx+(id%size-half)*cell,z:cz+(Math.floor(id/size)-half)*cell})
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
   let revision=-1
   const valid=new Int8Array(size*size)

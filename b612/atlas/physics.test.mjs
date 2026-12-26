@@ -9,7 +9,7 @@ import {CameraRig} from './camera.js'
 import {GameplayCamera,depthOfField,tuning} from './config.js'
 import {sampleSurface} from './surface.js'
 
-import {walk} from './greybox.mjs'
+import {walk,lookouts} from './greybox.mjs'
 const layout=planting(),world=makeWorld(layout)
 walk(layout)
 // Cast against actual paper geometry, including its cut silhouettes. Ignore
@@ -19,7 +19,7 @@ walk(layout)
   paperPasses(slope,()=>stock)
   slope.updateMatrixWorld()
   const flower=new Vector3(rose[0],1.28,rose[1])
-  for(const [x,z] of [prince,[-3,8.46],[-8.39,6.13],[-7.36,3.18],[-6,-2.6],[-3.65,-5.83]]){
+  for(const [x,z] of lookouts){
     const eye=new CameraRig({pos:new Vector3(x,world.height(x,z),z),height:1.233,yaw:Math.PI},world)
     eye.resize(1600,900)
     const seen=[]
@@ -31,7 +31,10 @@ walk(layout)
       if(Math.max(Math.abs(screen.x),Math.abs(screen.y),Math.abs(screen.z))>1)continue
       ray.set(from,flower.clone().sub(from).normalize())
       ray.far=from.distanceTo(flower)
-      if(!ray.intersectObject(slope,true).length)seen.push(pitch)
+      if(!ray.intersectObject(slope,true).length){
+        if(!GameplayCamera.useOriginal)assert.notEqual(d,eye.follow.distance,'rose visible at gameplay distance '+[x,z,pitch,yaw])
+        seen.push(pitch)
+      }
     }
     assert(!seen.some(angle=>angle<=20),'early rose reveal '+[x,z])
     if(seen.length)console.log('Potential high-angle glimpses',x,z,seen)
@@ -49,12 +52,12 @@ const actor=new Character(dummy,layout.find(p=>p.id==='prince'),world)
 const still={x:0,z:0}
 assert.equal(world.blocked(-1.68,6.2),'rose','Include the broad lip at the foot of the flower bed')
 for(const [x,z,name] of [[-1.68,5.14,'rose'],[5.5,-2.08,'cottage'],[6.87,-6.66,'lodge'],
-  [1.52,4.42,'water'],[0,13,'rim'],[4.25,1.68,'gate'],[7,0.4,'fence'],[-8.44,-3.26,'volcano-smoke'],
+  [1.52,4.42,'water'],[0,13,'rim'],[4.25,1.68,'gate'],[7,0.4,'fence'],[-18.03,-7.65,'volcano-smoke'],
   [-5.68,11.06,'tree-gold'],[-3+0.6,9.68,'rail'],[0.87,2.5,'rail']]){
   assert.equal(world.blocked(x,z),name)
 }
 for(const [start,delta,hit] of [[[-3.08,5.14],[1.23,0],'rose'],[[3.3,-2.08],[4,0],'cottage'],
-  [[-5.67,-3.46],[-4,0],'volcano-smoke'],[bridge,[0,2],'rail'],[footbridge,[2,0],'rail'],
+  [[-14.83,-7.65],[-4,0],'volcano-smoke'],[bridge,[0,2],'rail'],[footbridge,[2,0],'rail'],
   [[-3,12],[0,2],'rim']]){
   const p=loc(...start)
   assert.equal(world.move(p,...delta),hit,hit+' tunnelling')
@@ -153,7 +156,7 @@ check(rig.current.pitch,rig.play.pitch,0.001)
 check(rig.current.distance,rig.desired,0.001)
 console.log('Controller, collisions, both crossings, orbit and reset OK')
 // Repeated substeps must never jump through a narrow rail, the coast or a building.
-for(const [x,z] of [prince,bridge,footbridge,[3.3,-2.08],[-5.67,-3.46]]){
+for(const [x,z] of [prince,bridge,footbridge,[3.3,-2.08],[-14.83,-7.65]]){
   for(let i=0;i<32;i++){
     const p=loc(x,z)
     const a=2*Math.PI*i/32

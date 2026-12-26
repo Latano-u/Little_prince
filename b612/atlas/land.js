@@ -2,15 +2,15 @@ import * as T from 'three'
 import {group,mesh,strip,tau,folded,card,ellipse} from '../src/geometry.js'
 import {planet} from '../src/planet.js'
 import {rng} from '../vendor/paperkit-3d.js'
-import {bank,ground,waterY,R,rose,trails,footbridge} from './layout.js'
+import {bank,ground,waterY,R,cx,cz,rose,trails,footbridge} from './layout.js'
 import {planting} from './planting.js'
 const {cos,sin,hypot}=Math
 
 // Clip each triangle at the same sampled shoreline for grass, cut edges and water.
 // Keeping the cut vertices coincident prevents gaps around tight bends and forks.
 function relief(scene,paper,random){
-  const base=group(scene,0,-1.06,0)
-  base.scale.set(2.98,2.83,2.98)
+  const base=group(scene,cx,-1.06,cz)
+  base.scale.set(2.98,2.83,2.98).multiplyScalar(R/13.3)
   planet(base,paper)
   const batches=new Map()
   function tri(ink,a,b,c){
@@ -30,7 +30,7 @@ function relief(scene,paper,random){
     for(const [depth,ink] of strata){
       const drop=([x,y,z])=>{
         const shift=outer?0.012*sin(19*depth):0
-        return [x*(1+shift),outer&&depth>2?-depth:y-depth,z*(1+shift)]
+        return [x+(x-cx)*shift,outer&&depth>2?-depth:y-depth,z+(z-cz)*shift]
       }
       const p=drop(a),q=drop(b)
       tri(ink,l,r,q);tri(ink,l,q,p)
@@ -54,13 +54,13 @@ function relief(scene,paper,random){
       for(let j=2;j<ps.length;j++)tri(i?'#419caa':'#a7ac58',ps[0],ps[j-1],ps[j])
     })
   }
-  const n=336, count=82
+  const n=384, count=104
   const rim=Array.from({length:n},(_,i)=>0.32*cos(17*tau*i/n)+0.22*sin(29*tau*i/n)+random()*0.09)
   let last
   for(let j=0;j<=count;j++){
     const row=rim.map((delta,i)=>{
       const r=R*j/count+delta*(j/count)**9
-      const a=(i+0.27*(j%2))*tau/n,x=r*sin(a),z=r*cos(a)
+      const a=(i+0.27*(j%2))*tau/n,x=cx+r*sin(a),z=cz+r*cos(a)
       return [x,ground(x,z),z,bank(x,z)]
     })
     if(j)row.forEach((p,i)=>{
@@ -151,7 +151,8 @@ function contact(scene){
   const ctx=canvas.getContext('2d')
   ctx.fillStyle='#fff'
   ctx.fillRect(0,0,1536,1536)
-  ctx.translate(768,768);ctx.scale(48,48)
+  const span=2*(R+2)
+  ctx.translate(768,768);ctx.scale(1536/span,1536/span);ctx.translate(-cx,-cz)
   function shade(x,z,rx,rz,alpha,angle=0){
     ctx.save()
     ctx.translate(x,z);ctx.rotate(angle);ctx.scale(rx,rz)
@@ -182,8 +183,8 @@ function contact(scene){
     if(!o.userData.printShadow)return
     const p=o.geometry.attributes.position,uv=new Float32Array(p.count*2)
     for(let j=0;j<p.count;j++){
-      uv[2*j]=p.getX(j)/32+0.5
-      uv[2*j+1]=p.getZ(j)/32+0.5
+      uv[2*j]=(p.getX(j)-cx)/span+0.5
+      uv[2*j+1]=(p.getZ(j)-cz)/span+0.5
     }
     o.geometry.setAttribute('uv1',new T.BufferAttribute(uv,2))
     const m=o.material
