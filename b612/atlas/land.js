@@ -80,6 +80,7 @@ function relief(scene,paper,random){
     stock.vertexColors=true
     const top=mesh(scene,geo,stock)
     top.userData.printShadow=ink==='#419caa'||ink==='#a7ac58'
+    if(top.userData.printShadow)top.userData.surface=ink==='#419caa'?'water':'grass'
   }
 }
 
@@ -99,7 +100,9 @@ function paths(scene,paper,random){
       const rows=sections.slice(j,j+3)
       const ink=['#f2c68a','#edb97a','#fac98f','#eebd83'][Math.floor(random()*4)]
       rows.forEach((row,k)=>{if(k===rows.length-1)rows[k]=row.map(([x,y,...rest])=>[x,y-0.006,...rest])})
-      strip(scene,rows,paper(ink),false).userData.printShadow=true
+      const paving=strip(scene,rows,paper(ink),false)
+      paving.userData.printShadow=true
+      paving.userData.surface='trail'
       const edge=paper('#d49862')
       strip(scene,[rows[0],down(rows[0])],edge,false)
       for(const k of [0,4]){
@@ -116,6 +119,7 @@ function crossing(scene,paper){
   for(let i=-5;i<=5;i++){
     const slat=timber(0,0.127-0.0047*i*i,0.221*i,1.48+0.045*sin(i*18),0.092,0.216,i%2?'#c28244':'#e2a962')
     slat.rotation.x=i*0.043
+    slat.userData.surface='wood'
   }
   for(const s of [-1,1]){
     timber(s*0.56,-0.037,0,0.11,0.19,2.38,'#734527')
@@ -159,11 +163,8 @@ function contact(scene){
     ctx.restore()
   }
   for(const {id,x,z,scale:s} of planting()){
-    if(id==='prince'){
-      shade(x,z,0.31,0.27,0.84)
-      shade(x-0.34,z+0.48,0.25,0.84,0.51,0.61)
-      shade(x-0.63,z+0.92,0.29,0.33,0.44)
-    }else if(id==='rose')shade(x,z,1.38,1.33,0.86)
+    if(id==='prince')continue
+    if(id==='rose')shade(x,z,1.38,1.33,0.86)
     else if(id==='bridge')shade(x,z,2.22,1.47,0.8)
     else if(id.startsWith('volcano'))shade(x,z,2.63*s,2.63*s,0.95)
     else if(id==='cottage'||id==='lodge')shade(x,z,3*s,3*s,0.96)

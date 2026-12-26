@@ -6,9 +6,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5612 --strictPort",
-    "build": "vite build --base=./ && node scripts/offline.mjs",
+    "build": "vite build --base=./ && node scripts/offline.mjs && node atlas/build.mjs",
     "capture": "node scripts/capture.mjs",
-    "atlas": "node atlas/build.mjs"
+    "atlas": "node atlas/build.mjs",
+    "test:chapter": "node atlas/greybox.mjs && node atlas/build.mjs && node atlas/journey.mjs",
+    "test:atlas": "node atlas/physics.test.mjs && node atlas/build.mjs && node atlas/check.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.66.0",

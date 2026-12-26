@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>B612 · 落日花园</title>
+<title>B612 · 第一章 · 在乎</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;background:#f8e6c7;color:#fff6de;font:14px "Microsoft YaHei",sans-serif;--ink:#432a22;--gold:#fada91}
@@ -17,13 +17,29 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;st
 header svg{width:34px;height:30px;stroke-width:1.25}
 h1{margin:7px 0;font:600 28px SimSun,serif;letter-spacing:4px}
 body.map header,body.map footer{color:var(--ink);text-shadow:none}
+header,footer{transition:color .5s,text-shadow .5s}
 nav,aside{display:flex;align-items:center;border-radius:40px;background:#37241edb;backdrop-filter:blur(13px);border:1px solid #fff1c951;padding:5px;box-shadow:0 4px 26px #501f1124}
 nav{bottom:37px;left:50%;transform:translateX(-50%)}
+body.playing nav button:nth-child(n+3){display:none}
+body.playing canvas{cursor:crosshair}
+body.playing canvas:active{cursor:grabbing}
+body.playing footer{background:linear-gradient(transparent,#24120db5);bottom:0;padding:20px 6px 10px}
 nav button,aside button{padding:0 18px;height:39px;border-radius:40px;display:flex;align-items:center;gap:7px}
 button:hover{background:#f9d89c21}
 nav [aria-pressed=true],aside [aria-pressed=true]{background:#ffe4ac;color:var(--ink)}
 aside{right:28px;top:27px}
 aside button{width:39px;justify-content:center;padding:0}
+#restart{width:auto;padding:0 13px 0 10px;margin-left:4px;background:#ffe4ac;color:var(--ink);font-weight:600}
+#restart:hover{background:#fff1d2}
+#restart-dialog{width:min(360px,90vw);padding:26px;border:1px solid #c79e67;border-radius:18px;background:#fff3da;color:var(--ink);box-shadow:0 14px 60px #30160644}
+#restart-dialog::backdrop{background:#24171080;backdrop-filter:blur(4px)}
+#restart-dialog h2{margin:0;font:600 23px SimSun,serif}
+#restart-dialog p{margin:12px 0 22px;line-height:1.8}
+#restart-dialog div{display:flex;justify-content:flex-end;gap:12px}
+#restart-dialog button{height:40px;padding:0 18px;border:1px solid #c9aa7b;border-radius:24px}
+#restart-dialog button:hover{background:#f4debb}
+#restart-dialog #restart-confirm{border-color:transparent;background:#8a4027;color:#fff6de}
+#restart-dialog #restart-confirm:hover{background:#713017}
 footer{bottom:11px;width:100%;text-align:center;letter-spacing:1px;font-size:11px;text-shadow:0 1px 4px #351800,0 1px 9px #351800;pointer-events:none}
 #pins{inset:0;pointer-events:none}
 #pins button{position:absolute;pointer-events:auto;background:#fff2d4;color:var(--ink);border:1px solid #c5975c;box-shadow:0 2px 8px #491b1340;padding:6px 13px;border-radius:14px;transform:translate(-50%,-100%) translateY(-19px);font-size:13px}
@@ -37,12 +53,25 @@ body.clean aside:hover,body.clean aside:focus-within{opacity:1}
 @media(max-width:660px){
   header{top:17px;left:16px} header div{font-size:12px} h1{font-size:20px}
   aside{top:15px;right:12px} aside button{width:33px;height:33px}
+  #restart{padding:0 10px;font-size:12px} #restart svg{display:none}
   nav{padding:3px;max-width:99%;bottom:34px}
-  nav button{padding:0 2.1vw;font-size:12px;height:36px}nav svg{display:none}
+  body.playing nav{bottom:49px}
+  body.playing footer{line-height:1.6;text-wrap:balance}
+  nav button{padding:0 1.8vw;font-size:12px;height:36px}nav svg{display:none}
+  body.playing nav button{padding:0 18px}
   footer{font-size:10px;letter-spacing:0}#pins button{font-size:11px;padding:4px 7px}
 }
+@media(max-width:395px){
+  #restart{padding:0;width:33px} #restart span{display:none} #restart svg{display:block}
+}
+body.locked nav,body.locked #labels,body.clean #story,#story:empty{display:none}
+#story{position:fixed;bottom:13%;left:50%;transform:translateX(-50%);padding:11px 22px;background:#fff2d9f5;border-radius:4px;color:#59391f;box-shadow:0 5px 22px #52290433;font:600 16px/1.7 SimSun,serif;max-width:90vw;width:max-content}
+#story button{display:block;margin-top:5px;text-align:left;width:100%;font-weight:400}
+#story button:hover{background:#eca65744}
+#story i{height:3px;display:block;background:#bb5924}
 </style>
-<canvas aria-label="B612 立体星球，拖动旋转，滚轮缩放"></canvas>
+<canvas aria-label="B612 立体星球，WASD 移动，右键环绕，R 回正"></canvas>
+<div id="story" aria-live="polite"></div>
 <header>
   <div><svg viewBox="0 0 32 30"><circle cx="16" cy="15" r="10"/><ellipse cx="16" cy="15" rx="16" ry="4" transform="rotate(-28 16 15)"/><path d="M26 1v6M23 4h6"/></svg>B 612</div>
   <h1></h1>
@@ -51,10 +80,20 @@ body.clean aside:hover,body.clean aside:focus-within{opacity:1}
 <nav aria-label="切换视角"></nav>
 <aside>
   <button id="labels" title="星球标注 · M" aria-label="星球标注"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></button>
-  <button id="reset" title="复位 · Home" aria-label="复位"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg></button>
+  <button id="reset" title="回正 · R 或双击中键" aria-label="复位"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg></button>
   <button id="hide" title="显隐界面 · H" aria-label="显隐界面"><svg viewBox="0 0 24 24"><path d="M1.5 12Q12 -4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <button id="restart" aria-label="重新开始" aria-haspopup="dialog" aria-keyshortcuts="Shift+N" title="重新开始 · Shift + N" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5 8 12l11 7Z"/></svg><span>重新开始</span></button>
 </aside>
-<footer>拖动环绕　·　滚轮缩放　·　双击复位　·　H 隐藏界面</footer>
+<dialog id="restart-dialog" aria-labelledby="restart-title" aria-describedby="restart-description">
+  <h2 id="restart-title">重新开始第一章？</h2>
+  <p id="restart-description">将清除本章已保存的进度，回到南岸木桥。此操作无法撤销。</p>
+  <p id="restart-error" role="alert" hidden>无法清除存档，请检查浏览器的本地存储权限。</p>
+  <div>
+    <button id="restart-cancel" autofocus>取消</button>
+    <button id="restart-confirm">重新开始</button>
+  </div>
+</dialog>
+<footer>WASD 移动　·　左键前往　·　右键环绕　·　R 回正　·　H 隐藏界面</footer>
 <div role="status">正在展开 B612 的纸页…</div>
 <!--entry-->
 </html>

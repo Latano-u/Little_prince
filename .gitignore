@@ -1,6 +1,7 @@
 # Local reference material and design notes
 /.agents/
 /.codex/
+/AGENTS.md
 /skills-lock.json
 /概念图/
 /资产图/
@@ -8,6 +9,10 @@
 /GDD.md
 /ART_EVALUATION.md
 /ART_DIRECTION.md
+/B612_CODEX_PROMPT.md
+/B612_Chapter01/B612_CODEX_PROMPT.md
+/B612_Chapter01/references/
+/B612_Codex_Level_Design.zip
 /b612/PAPER_SPEC.md
 /b612/VISUAL_REVIEW.md
 

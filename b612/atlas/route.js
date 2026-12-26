@@ -1,14 +1,18 @@
 import * as T from 'three'
-import {trails,ground,bridge,footbridge} from './layout.js'
+import {trails,bridge,footbridge} from './layout.js'
 
 // Keep the itinerary in world space so it follows the paper relief during orbit.
-export function itinerary(){
+export function itinerary(world){
   const marks=new T.Group()
   const stops=[]
   for(const [i,ps] of trails.entries()){
     for(const [x,z] of ps){
-      stops.push([x,ground(x,z)+0.084,z,i===4||i===5||i===7])
+      if(world.blocked(x,z))continue
+      stops.push([x,world.height(x,z)+0.084,z,i>=2])
     }
+  }
+  if(world.state.shortcut===1){
+    for(let z=5.8;z<8.5;z+=.29)stops.push([-3,world.height(-3,z)+.084,z,true])
   }
   for(let j=-4;j<=4;j++){
     const t=j/4

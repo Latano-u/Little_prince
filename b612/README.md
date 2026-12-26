@@ -1,6 +1,6 @@
 # B612 · 纸艺星球视觉原型
 
-扩建方案单独收录于 [落日花园 · 星球规划](ATLAS.md)。在本目录运行 `npm run atlas` 后，打开 [扩建版离线场景](dist/B612-Atlas.html)。下文仍为原版 C01。
+**第一章「在乎」**　在本目录运行 `npm run atlas` 后打开 [B612 离线游戏](dist/B612-Atlas.html)。新进度从南岸木桥出发。WASD 移动或左键点地，右键环绕，R 回正。游玩镜头固定为方案 B 的 83% 距离，身体水平居中。走近幼苗或火山后按住 E 照料。详见 [本章操作、存档与测试](ATLAS.md) 和 [参数配置](atlas/config.js)。下文仍为原版 C01。
 
 直接用支持 WebGL 2 的 Edge 或 Chrome 打开 [dist/B612.html](dist/B612.html)。这个单文件内含 Three.js 和场景代码，可以离线运行。拖动环绕，滚轮或双指捏合缩放。双击或按 Home 恢复 C01 机位。地址加上 `?test` 可单看纸材试片。
 
