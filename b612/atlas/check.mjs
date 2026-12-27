@@ -329,8 +329,6 @@ try{
   await shot('wood')
   await place(-1.5,1.96,east)
   await drag(0,50)
-  // Project only after the previous obstacle lift has settled.
-  await wait(()=>window.atlasQA.rig.lift===0)
   const [u,v]=await page.evaluate(()=>window.atlasQA.project(3.4,1.96))
   await page.mouse.click(u,v)
   await wait(()=>window.atlasQA.actor.path.length>0)

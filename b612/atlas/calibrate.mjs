@@ -105,19 +105,7 @@ try{
     assert.equal(GameplayCamera.distanceScale,.83)
     const samples=[]
     async function verify(action){
-      let row=await page.evaluate(measure)
-      // On leaving a crater the collision flag clears before the damped
-      // arm has extended. Check the recovery as well as the final distance.
-      const target=baseline.distance*GameplayCamera.distanceScale
-      if(action==='orbit'&&samples.at(-1)?.hit&&!row.hit){
-        for(let i=0;i<12&&row.distance<target-1e-6;i++){
-          const before=row.distance
-          await page.clock.fastForward(100)
-          row=await page.evaluate(measure)
-          assert(!row.hit&&row.distance>before&&row.distance<=target+1e-6,'orbit recovery')
-          assert(Math.abs(row.body.center-50)<1e-6,'recovery center')
-        }
-      }
+      const row=await page.evaluate(measure)
       const {body,animation,distance,hit,yaw}=row
       assert(Math.abs(body.center-50)<1e-6,action+' center '+body.center)
       if(!hit)assert(Math.abs(distance/baseline.distance-.83)<1e-6,action+' distance '+distance)

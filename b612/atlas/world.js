@@ -1,5 +1,5 @@
 import {closedState,cross,corridor,openedHeight} from './folds.js'
-import {ridge,ground,bank,pathDistance,bridge,footbridge,radial,R,shelfHeight,crescent} from './layout.js'
+import {ridge,ground,bank,pathDistance,bridge,footbridge,R} from './layout.js'
 import {tuning} from './config.js'
 const {collision:C,camera:cam}=tuning
 const {abs,hypot,max,min,sin,cos}=Math
@@ -52,7 +52,7 @@ export function makeWorld(layout,surface,state=closedState()){
     }
   }
   function blocked(x,z){
-    if(radial(x,z)>R-C.rimMargin-C.radius)return 'rim'
+    if(hypot(x,z)>R-C.rimMargin-C.radius)return 'rim'
     if(ridge(x,z)<C.radius&&!(state.shortcut>=.98&&corridor(x,z)))return 'ridge'
     const fold=cross(x,z,state,C.radius)
     if(fold)return fold
@@ -108,11 +108,9 @@ export function makeWorld(layout,surface,state=closedState()){
     let slope=-Infinity
     for(let t=cam.probeStep;t<distance+cam.probeStep;t+=cam.probeStep){
       const s=min(t,distance),x=origin.x+dx*s,z=origin.z+dz*s
-      if(radial(x,z)>R+0.6)break
-      const surface=ground(x,z),lift=shelfHeight(x,z,.1)
-      let floor=surface+(lift?lift+.17:.06)
-      if(crescent(x,z)<.1&&!(state.shortcut>.95&&corridor(x,z)))
-        floor=Math.max(floor,openedHeight(x,z,state.shortcut)+.17)
+      if(hypot(x,z)>R+0.6)break
+      let floor=ground(x,z)+0.06
+      if(ridge(x,z)<0.1&&!(state.shortcut>.95&&corridor(x,z)))floor=Math.max(floor,openedHeight(x,z,state.shortcut)+.17)
       if(cross(x,z,state))floor+=1.24
       for(const b of decks){
         const a=abs(x-b.center[0]),e=abs(z-b.center[1])

@@ -1,27 +1,10 @@
 import {group,strip,card,folded} from '../src/geometry.js'
 import {spineRows,cuts,openedHeight} from './folds.js'
-import {ground,buds,peaks,R,radial,shelves} from './layout.js'
+import {ground,buds,peaks} from './layout.js'
 
 // Strata along both faces of the crescent. The section over the return
 // path concertinas into the soil as the last spread opens.
 export function paperPasses(scene,paper){
-  // The inner bank has stepped cut edges and a grass cap. Sample the
-  // same relief as the feet of the pines, so the layers climb with the path.
-  for(const {x,z,rx,rz,lift} of shelves){
-    const ring=(r,h)=>Array.from({length:40},(_,i)=>{
-      const a=i*Math.PI/20,u=x+rx*r*Math.cos(a),v=z+rz*r*Math.sin(a)
-      return [u,ground(u,v)+h,v,u+.53*v,v+h]
-    })
-    let prev=ring(1,-.28)
-    for(const [r,h,ink] of [[.98,.44,'#a76a46'],[.97,.69,'#d5925f'],[.93,.74,'#815134'],
-      [.94,.91,'#edc48c'],[.96,.955,'#88613b'],[.96,1,'#d5b25c']]){
-      const next=ring(r,h*lift)
-      strip(scene,[prev,next],paper(ink))
-      prev=next
-    }
-    const cap=strip(scene,[prev,...Array.from({length:10},(_,i)=>ring(.096*(9-i),lift))],paper('#a9ad53'))
-    cap.userData.printShadow=true
-  }
   const moving=[],rows=spineRows(),seam=group(scene)
   const inks=['#955f43','#b27d56','#d2a26e','#70442c','#e1c379','#a9ad53']
   const profile=[[-1,0],[-.94,.52],[-.88,.79],[-.92,.91],[-.89,.94],[-.91,1],[.91,1],[.89,.94],[.92,.91],[.88,.79],[.94,.52],[1,0]]
@@ -52,7 +35,7 @@ export function paperPasses(scene,paper){
   // Scalloped silhouettes on the inside lip break up the long straight cut.
   // These fold with the grass, outside the returning player's walking lane.
   for(const [x,z,size,yaw] of [[-.36,6.52,1.52,0],[-1.07,6.63,1.12,.18],
-    [-1.85,6.73,.84,.28],[-2.65,6.36,.67,.35],[-3.34,6.12,.82,.56],[-4.87,5.73,.85,.75],[-4.86,4.9,.69,1.3],[-4.93,3.7,.72,1.5]]){
+    [-1.85,6.73,.71,.28],[-4.87,5.73,.85,.75],[-4.86,4.9,.69,1.3],[-4.93,3.7,.72,1.5]]){
     const tuft=group(scene,x,openedHeight(x,z,0)-.04,z)
     tuft.rotation.y=yaw
     tufts.push(tuft)
@@ -81,7 +64,7 @@ export function paperPasses(scene,paper){
       const count=Math.ceil((r-l)/.44),w=(r-l)/count
       for(let i=0;i<count;i++){
         const k=l+(i+.5)*w,x=h?k:a[0],z=h?a[1]:k
-        if(radial(x,z)>R-.07)continue
+        if(Math.hypot(x,z)>13.23)continue
         const g=group(scene,x,ground(x,z)-.06,z)
         g.rotation.y=h?0:-Math.PI/2
         if(!open){
